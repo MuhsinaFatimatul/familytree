@@ -1,0 +1,27 @@
+databases:
+  - name: family-roots-db
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: family-roots-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: family-roots-db, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        value: metro
+      - key: CORS_ORIGINS
+        value: https://family-roots.pages.dev
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none

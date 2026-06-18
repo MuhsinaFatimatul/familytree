@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+
+:root {
+  --bg: #0B0D14;
+  --surface: #141722;
+  --elevated: #1A1E2C;
+  --input: #0E1119;
+  --border-primary: #1F2433;
+  --border-secondary: #232838;
+  --border-tertiary: #2A3043;
+  --gold: #C8A951;
+  --gold-light: #E8D48B;
+  --text-primary: #EFECE2;
+  --text-secondary: #8A8F9E;
+  --text-muted: #5A5E6B;
+  --living: #5BB98C;
+  --male: #5B8FB1;
+  --female: #C77B8B;
+  --deceased: #565A68;
+  --error: #D98A8A;
+  --sidebar-bg: #0E1119;
+  --sidebar-border: #1C2030;
+  --scrollbar-track: #0B0D14;
+  --scrollbar-thumb: #262B3A;
+  --node-inner: #161A28;
+  --drawer-bg: #11141F;
+  --overlay-bg: rgba(6,7,11,.55);
+  --canvas-bg: radial-gradient(80% 60% at 50% 0%, #11141F 0%, #0B0D14 70%);
+  --card-shadow: 0 10px 26px rgba(0,0,0,.5);
+}
+
+[data-theme="light"] {
+  --bg: #F4F2EC;
+  --surface: #FFFFFF;
+  --elevated: #F9F8F5;
+  --input: #F0EDE5;
+  --border-primary: #DDD9D0;
+  --border-secondary: #E5E2DA;
+  --border-tertiary: #D0CCC3;
+  --gold: #A68A30;
+  --gold-light: #C8A951;
+  --text-primary: #1A1A1A;
+  --text-secondary: #5C5F68;
+  --text-muted: #9498A3;
+  --living: #3A9468;
+  --male: #3D7A9E;
+  --female: #B55A70;
+  --deceased: #9498A3;
+  --error: #C44B4B;
+  --sidebar-bg: #EBE8E0;
+  --sidebar-border: #DDD9D0;
+  --scrollbar-track: #F4F2EC;
+  --scrollbar-thumb: #C8C4BA;
+  --node-inner: #FFFFFF;
+  --drawer-bg: #FAFAF7;
+  --overlay-bg: rgba(0,0,0,.25);
+  --canvas-bg: radial-gradient(80% 60% at 50% 0%, #F4F2EC 0%, #EBE8E0 70%);
+  --card-shadow: 0 4px 16px rgba(0,0,0,.08);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 6px; border: 2px solid var(--scrollbar-track); }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drawerIn {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200,169,81,0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(200,169,81,0); }
+}
+@keyframes glowText {
+  0%, 100% { text-shadow: 0 0 18px rgba(232,212,139,0.0); }
+  50% { text-shadow: 0 0 28px rgba(232,212,139,0.55); }
+}
+
+.animate-fadeUp { animation: fadeUp 0.5s ease both; }
+.animate-pulseGold { animation: pulseGold 1.6s infinite; }
+.animate-glowText { animation: glowText 2s infinite; }
